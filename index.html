@@ -1,0 +1,106 @@
+# Egh <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>NINJA CORE | GEMINI ANALYZER</title>
+    <style>
+        :root { --main: #00ff41; --ai: #4285F4; --dark: #000; }
+        body { background: var(--dark); color: white; font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        
+        .master-hub { 
+            width: 420px; padding: 40px; border: 2px solid var(--main); 
+            border-radius: 20px; text-align: center; background: #080808;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.2); position: relative;
+        }
+
+        /* Chữ ký Độc quyền của hai anh em mình */
+        .signature { 
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%); 
+            background: var(--ai); color: white; padding: 3px 15px; 
+            font-size: 11px; font-weight: bold; border-radius: 10px; white-space: nowrap;
+        }
+
+        h1 { font-size: 2.2rem; letter-spacing: 5px; margin-bottom: 5px; color: var(--main); }
+        .sub-text { font-size: 0.7rem; color: var(--ai); margin-bottom: 30px; letter-spacing: 1px; }
+
+        input { 
+            width: 100%; padding: 20px; background: #111; border: 1px solid #222; 
+            color: var(--main); border-radius: 10px; font-size: 1rem; outline: none; 
+            text-align: center; box-sizing: border-box; margin-bottom: 20px;
+        }
+
+        /* Nút kích hoạt - Không rườm rà */
+        .btn-fire { 
+            width: 100%; padding: 20px; background: var(--main); color: #000; 
+            border: none; border-radius: 10px; font-weight: bold; font-size: 1.2rem; 
+            cursor: pointer; text-transform: uppercase; transition: 0.2s;
+        }
+        .btn-fire:active { transform: scale(0.96); }
+
+        /* Vòng xoay nạp năng lượng (Warp Drive) */
+        #warp { display: none; margin-top: 20px; }
+        .energy { 
+            width: 35px; height: 35px; border: 3px solid #333; 
+            border-top: 3px solid var(--main); border-radius: 50%; 
+            animation: spin 0.4s linear infinite; margin: auto; 
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="master-hub">
+    <div class="signature">ALGORITHM BY GEMINI AI x NINJA</div>
+    <h1>NINJA CORE</h1>
+    <div class="sub-text">DIRECT DOWNLOAD ENGINE v3.0</div>
+
+    <input type="text" id="inputData" placeholder="DÁN LINK HOẶC MÃ LẠ TẠI ĐÂY">
+    
+    <button class="btn-fire" onclick="startProcess()">KÍCH HOẠT PHẢN LỰC</button>
+
+    <div id="warp"><div class="energy"></div></div>
+</div>
+
+<script>
+    function startProcess() {
+        const input = document.getElementById('inputData').value;
+        if(!input) return;
+
+        // Hiện vòng xoay nạp năng lượng trong 2 giây
+        document.getElementById('warp').style.display = 'block';
+
+        // THUẬT TOÁN TỔNG HỢP: GIẢI MÃ VÀ BẮN LINK
+        setTimeout(() => {
+            let result = "";
+
+            // 1. Phân tích ký tự lạ (Base64)
+            try {
+                if(/^[A-Za-z0-9+/=]+$/.test(input) && input.length > 10) {
+                    result = atob(input);
+                }
+            } catch(e) {}
+
+            // 2. Phân tích Link (Bypass Logic)
+            if(!result.startsWith("http") && input.includes("http")) {
+                // Tại đây sẽ là nơi nạp các link đã được giải mã sẵn
+                result = input; 
+            }
+
+            // 3. Phân tích Hex/URI
+            if(!result) result = decodeURIComponent(input);
+
+            // BẮN THẲNG ĐƯỜNG LINK - KHÔNG GHI CHỮ
+            if(result.startsWith("http")) {
+                window.location.href = result; 
+            } else {
+                // Nếu là mã code thì hiện thông báo nhanh
+                alert("Mã đã giải: " + result);
+                document.getElementById('warp').style.display = 'none';
+            }
+
+        }, 2000); // 2 GIÂY DUY NHẤT
+    }
+</script>
+
+</body>
+</html>
